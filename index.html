@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정명고 선택과목 점검</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --bg:#f7f5fb; --card:#ffffff; --line:#ece8f3; --ink:#2f2b3a; --sub:#7a7489; --faint:#b4aec2;
+    --accent:#9b8cf2; --accent-soft:#ece8ff; --accent-ink:#5b4bc4;
+    --ok:#4fa37a; --ok-soft:#e1f5ea; --bad:#d9667a; --bad-soft:#fde6ea; --wait:#c99a3b; --wait-soft:#fdf3dc;
+    --r:18px;
+    /* 교과군 파스텔 */
+    --k-bg:#ffe0e6; --k-ink:#b84a62;
+    --m-bg:#d9e8ff; --m-ink:#3e6cb8;
+    --e-bg:#d8f3e4; --e-ink:#2f8a5c;
+    --s-bg:#ffead1; --s-ink:#a96a1f;
+    --c-bg:#e7e0ff; --c-ink:#6a50c9;
+    --i-bg:#d3f1f3; --i-ink:#2a8890;
+    --f-bg:#f9e2f4; --f-ink:#a54595;
+    --g-bg:#eef1cf; --g-ink:#7a8221;
+    --p-bg:#e2efd6; --p-ink:#5a8a3a;
+    --a-bg:#fde5d6; --a-ink:#b8643a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);
+       -webkit-font-smoothing:antialiased;line-height:1.5}
+  button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+  .wrap{max-width:1240px;margin:0 auto;padding:28px 20px 120px}
+
+  /* header */
+  header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+  .brand small{display:inline-block;font-size:12px;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);
+               padding:4px 10px;border-radius:999px;margin-bottom:8px}
+  h1{font-size:28px;margin:0;letter-spacing:-.02em}
+  .brand p{margin:6px 0 0;color:var(--sub);font-size:14.5px}
+  .tools{display:flex;gap:8px}
+  .ghost{padding:9px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:13.5px;color:var(--sub);font-weight:500}
+  .ghost:hover{color:var(--ink);border-color:#d9d2e8}
+
+  /* steps */
+  .setup{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+  .step-h{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;margin-bottom:12px}
+  .num{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;background:var(--accent-soft);color:var(--accent-ink)}
+  .seg{display:flex;gap:6px;background:#f4f1fa;border-radius:14px;padding:5px}
+  .seg button{flex:1;padding:10px 8px;border-radius:10px;font-weight:600;font-size:14.5px;color:var(--sub);transition:.15s}
+  .seg button span{display:block;font-size:11.5px;font-weight:500;opacity:.8}
+  .seg button.on{background:var(--card);color:var(--accent-ink);box-shadow:0 2px 8px rgba(120,100,180,.14)}
+
+  /* layout */
+  .main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start}
+  .step3-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+  .step3-h .step-h{margin:0}
+  .legend{display:flex;gap:6px;flex-wrap:wrap;font-size:11.5px;color:var(--sub)}
+  .legend i{font-style:normal;padding:2px 8px;border-radius:999px;font-weight:600}
+
+  .tabs{display:flex;gap:8px;margin-bottom:14px}
+  .tab{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;transition:.15s}
+  .tab b{display:block;font-size:15.5px}
+  .tab em{font-style:normal;font-size:12.5px;color:var(--sub)}
+  .tab.on{border-color:var(--accent);background:var(--accent-soft)}
+  .tab.on b{color:var(--accent-ink)}
+  .tab .done{color:var(--ok);font-weight:700}
+
+  .sems{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .sem{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+  .sem-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+  .sem-h h3{margin:0;font-size:16px}
+  .sem-h span{font-size:12.5px;color:var(--sub)}
+  .sub-h{font-size:12px;font-weight:700;color:var(--faint);letter-spacing:.04em;margin:14px 0 6px;display:flex;align-items:center;gap:6px}
+  .fixed{list-style:none;margin:0;padding:0}
+  .fixed li{display:flex;align-items:center;gap:8px;padding:6px 2px;font-size:13.5px;border-bottom:1px dashed var(--line)}
+  .fixed li:last-child{border-bottom:0}
+  .fixed .nm{flex:1}
+  .fixed .cr{color:var(--sub);font-size:12.5px;font-variant-numeric:tabular-nums}
+  .dot{width:8px;height:8px;border-radius:50%;flex:none}
+
+  .group{margin-top:12px;padding:12px;border-radius:14px;background:#faf9fd;border:1px solid var(--line)}
+  .group.full{background:#f6fbf8;border-color:#cdebd9}
+  .group.over{background:#fff6f7;border-color:#f3c7cf}
+  .g-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+  .g-h b{font-size:13.5px}
+  .count{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--wait-soft);color:var(--wait);white-space:nowrap}
+  .group.full .count{background:var(--ok-soft);color:var(--ok)}
+  .group.over .count{background:var(--bad-soft);color:var(--bad)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{position:relative;display:inline-flex;align-items:center;gap:6px;padding:8px 11px 8px 9px;border-radius:12px;font-size:13.5px;font-weight:500;
+        background:var(--card);border:1.5px solid var(--line);transition:transform .08s, background .15s, border-color .15s}
+  .chip:hover{border-color:#cfc6e4}
+  .chip:active{transform:scale(.97)}
+  .chip .box{width:16px;height:16px;border-radius:5px;border:1.5px solid #cfc8de;display:grid;place-items:center;flex:none;font-size:11px;color:#fff}
+  .chip.on{background:var(--cbg);border-color:var(--cink);color:var(--ink);font-weight:600}
+  .chip.on .box{background:var(--cink);border-color:var(--cink)}
+  .chip.dim{opacity:.45}
+  .chip .ty{font-size:10.5px;font-weight:700;padding:1px 5px;border-radius:5px;background:#f1eef7;color:var(--sub)}
+  .chip.on .ty{background:rgba(255,255,255,.65)}
+  .chip .must{font-size:10.5px;font-weight:700;color:var(--c-ink);background:var(--c-bg);padding:1px 6px;border-radius:5px}
+  .chip .star{font-size:10.5px;font-weight:700;color:var(--c-ink)}
+  .empty-note{font-size:13px;color:var(--sub);background:#faf9fd;border-radius:12px;padding:10px 12px;margin-top:12px}
+
+  /* summary */
+  aside{position:sticky;top:16px;display:flex;flex-direction:column;gap:14px}
+  .verdict{border-radius:var(--r);padding:18px;border:1px solid var(--line);background:var(--card)}
+  .verdict .ic{font-size:26px;line-height:1}
+  .verdict h2{font-size:18px;margin:8px 0 4px}
+  .verdict p{margin:0;font-size:13.5px;color:var(--sub)}
+  .verdict.ok{background:linear-gradient(135deg,#e5f7ee,#eef3ff);border-color:#cbead8}
+  .verdict.bad{background:linear-gradient(135deg,#fde8ec,#fff3e6);border-color:#f4cdd5}
+  .verdict.wait{background:linear-gradient(135deg,#fff6df,#f3efff);border-color:#efe2bd}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+  .card h4{margin:0 0 12px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+  .card h4 small{font-weight:500;color:var(--sub);font-size:12px}
+  .rule{padding:11px 0;border-top:1px solid var(--line)}
+  .rule:first-of-type{border-top:0;padding-top:2px}
+  .rule-top{display:flex;align-items:center;gap:10px}
+  .badge{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+  .ok .badge{background:var(--ok-soft);color:var(--ok)}
+  .bad .badge{background:var(--bad-soft);color:var(--bad)}
+  .wait .badge{background:var(--wait-soft);color:var(--wait)}
+  .rule-t{flex:1;font-size:13.5px;font-weight:600}
+  .rule-v{font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums}
+  .ok .rule-v{color:var(--ok)} .bad .rule-v{color:var(--bad)} .wait .rule-v{color:var(--wait)}
+  .bar{height:7px;background:#f1eef7;border-radius:99px;margin:8px 0 0 32px;position:relative;overflow:hidden}
+  .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;transition:width .25s}
+  .ok .bar i{background:#9ad8b6} .bad .bar i{background:#f2a3b1} .wait .bar i{background:#f0cf86}
+  .bar .mark{position:absolute;top:-2px;bottom:-2px;width:2px;background:#8a82a0;border-radius:2px}
+  .rule-d{font-size:12.5px;color:var(--sub);margin:6px 0 0 32px}
+  .pills{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0 32px}
+  .pills span{font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:8px;background:#f1eef7;color:var(--faint)}
+  .pills span.y{background:var(--c-bg);color:var(--c-ink)}
+
+  .stack{display:flex;height:12px;border-radius:99px;overflow:hidden;background:#f1eef7}
+  .stack i{display:block;height:100%}
+  .glist{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin-top:12px;font-size:12.5px}
+  .glist div{display:flex;align-items:center;gap:6px}
+  .glist b{margin-left:auto;font-variant-numeric:tabular-nums}
+
+  .help{font-size:12.5px;color:var(--sub);line-height:1.65}
+  .help b{color:var(--ink)}
+
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:#3a3448;color:#fff;
+         padding:11px 18px;border-radius:12px;font-size:13.5px;transition:.2s;pointer-events:none;z-index:50;max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .mbar{display:none}
+
+  @media (max-width:1020px){
+    .main{grid-template-columns:1fr}
+    aside{position:static}
+    .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);
+          border:1px solid var(--line);border-radius:16px;padding:10px 14px;gap:12px;align-items:center;box-shadow:0 6px 24px rgba(90,70,150,.14);z-index:40}
+    .mbar div{font-size:12px;color:var(--sub)} .mbar b{display:block;font-size:15px;color:var(--ink)}
+    .mbar button{margin-left:auto;background:var(--accent);color:#fff;padding:9px 14px;border-radius:11px;font-weight:600;font-size:13px}
+  }
+  @media (max-width:700px){
+    .setup,.sems{grid-template-columns:1fr}
+    h1{font-size:23px}
+    .tab{padding:10px}
+  }
+  @media print{
+    body{background:#fff} .tools,.mbar,.toast{display:none!important}
+    .main{grid-template-columns:1fr} aside{position:static}
+    .chip:not(.on){display:none}
+    .tabs{display:none} .grade-all .gradeblock{display:block!important;break-inside:avoid;margin-bottom:12px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <small>2022 개정 교육과정 · 고교학점제</small>
+      <h1>정명고 선택과목 점검</h1>
+      <p>입학년도와 과정을 고르고, 학기별 선택과목을 눌러 담으면 졸업 요건 충족 여부를 바로 알려드려요.</p>
+    </div>
+    <div class="tools">
+      <button class="ghost" id="btnPrint">🖨️ 결과 인쇄</button>
+      <button class="ghost" id="btnReset">↺ 처음부터</button>
+    </div>
+  </header>
+
+  <section class="setup">
+    <div class="step">
+      <div class="step-h"><span class="num">1</span>입학년도를 골라주세요</div>
+      <div class="seg" id="segYear"></div>
+    </div>
+    <div class="step">
+      <div class="step-h"><span class="num">2</span>어떤 과정인가요?</div>
+      <div class="seg" id="segTrack">
+        <button data-v="general">일반과정<span>기본 졸업 요건 확인</span></button>
+        <button data-v="science">과학중점과정<span>과학중점 요건까지 확인</span></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="main">
+    <section>
+      <div class="step3-h">
+        <div class="step-h"><span class="num">3</span>학년별로 선택과목을 눌러 담아주세요</div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="tabs" id="tabs"></div>
+      <div id="grades"></div>
+    </section>
+
+    <aside id="summary"></aside>
+  </div>
+</div>
+
+<div class="mbar" id="mbar"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   교과군 정의
+   ============================================================ */
+const GROUPS = {
+  국:{name:'국어',  v:'k'}, 수:{name:'수학', v:'m'}, 영:{name:'영어', v:'e'},
+  사:{name:'사회',  v:'s'}, 과:{name:'과학', v:'c'}, 정:{name:'정보', v:'i'},
+  제2:{name:'제2외국어/한문', v:'f'}, 교:{name:'교양', v:'g'},
+  체:{name:'체육',  v:'p'}, 예:{name:'예술', v:'a'}
+};
+const TYPE = {공:'공통', 일:'일반', 진:'진로', 융:'융합'};
+
+/* ============================================================
+   편제표 데이터 (2027학년도 교육과정 편제표(안) 6월 24일)
+   [과목명, 학점, 교과군, 과목유형]
+   ============================================================ */
+const COMMON_1 = (art1, art2, artCr, extra1, extra2) => ({
+  '1-1':[['공통국어1',4,'국','공'],['공통수학1',4,'수','공'],['공통영어1',4,'영','공'],['한국사1',3,'사','공'],
+         ['통합사회1',4,'사','공'],['통합과학1',4,'과','공'],['과학탐구실험1',1,'과','공'],['체육1',2,'체','일'],
+         [art1,artCr,'예','일'], ...(extra1?[extra1]:[])],
+  '1-2':[['공통국어2',4,'국','공'],['공통수학2',4,'수','공'],['공통영어2',4,'영','공'],['한국사2',3,'사','공'],
+         ['통합사회2',4,'사','공'],['통합과학2',4,'과','공'],['과학탐구실험2',1,'과','공'],['체육2',2,'체','일'],
+         [art2,artCr,'예','일'], ...(extra2?[extra2]:[])],
+});
+const COMMON_2 = {
+  '2-1':[['문학',3,'국','일'],['대수',3,'수','일'],['확률과 통계',3,'수','일'],['영어Ⅰ',3,'영','일'],['스포츠 생활1',2,'체','융']],
+  '2-2':[['독서와 작문',3,'국','일'],['미적분Ⅰ',3,'수','일'],['영어Ⅱ',3,'영','일'],['스포츠 생활2',2,'체','융']],
+};
+const G3_OLD = {  // 2025·2026 입학생
+  '3-1':[['화법과 언어',3,'국','일'],['영어 독해와 작문',3,'영','일'],['스포츠 과학',1,'체','진'],['음악 감상과 비평 ↔ 미술 감상과 비평',3,'예','진']],
+  '3-2':[['독서 토론과 글쓰기',3,'국','융'],['심화 영어 독해와 작문',3,'영','진'],['스포츠 문화',1,'체','진'],['미술 감상과 비평 ↔ 음악 감상과 비평',3,'예','진'],['융합사고 수학',3,'수','진']],
+};
+const G3_NEW = {  // 2027 입학생
+  '3-1':[['화법과 언어',3,'국','일'],['영어 독해와 작문',3,'영','일'],['스포츠 과학',1,'체','진'],['음악 감상과 비평 ↔ 미술 감상과 비평',2,'예','진'],['생태와 환경',2,'교','일']],
+  '3-2':[['독서 토론과 글쓰기',3,'국','융'],['심화 영어 독해와 작문',3,'영','진'],['스포츠 문화',1,'체','진'],['미술 감상과 비평 ↔ 음악 감상과 비평',2,'예','진'],['세계시민',2,'교','융'],['융합사고 수학',3,'수','진']],
+};
+
+/* 개별 학생 선택 (세 입학년도 공통) — 모두 3학점 */
+const CHOICES = [
+  {id:'g21a', sem:'2-1', pick:4, label:'사회·과학 일반선택', opts:[
+    ['사회와 문화','사','일'],['현대사회와 윤리','사','일'],['세계사','사','일'],['세계시민과 지리','사','일'],
+    ['물리학','과','일'],['화학','과','일'],['생명과학','과','일'],['지구과학','과','일']]},
+  {id:'g21b', sem:'2-1', pick:1, label:'제2외국어·한문·정보', opts:[
+    ['중국어','제2','일'],['일본어','제2','일'],['정보','정','일'],['한문','제2','일']]},
+  {id:'g22a', sem:'2-2', pick:5, label:'진로·융합선택', opts:[
+    ['언어생활 탐구','국','융'],['기하','수','진'],['영미문학읽기','영','진'],
+    ['법과 사회','사','진'],['윤리와 사상','사','진'],['동아시아 역사 기행','사','진'],['한국지리 탐구','사','진'],['사회문제 탐구','사','융'],
+    ['역학과 에너지','과','진'],['화학반응의 세계','과','진'],['세포와 물질대사','과','진'],['지구시스템과학','과','진'],['과학과제연구','과','진']]},
+  {id:'g22b', sem:'2-2', pick:1, label:'제2외국어·한문·정보', opts:[
+    ['중국문화','제2','융'],['일본어 회화','제2','진'],['인공지능 기초','정','진'],['언어생활과 한자','제2','융']]},
+  {id:'g31a', sem:'3-1', pick:1, label:'수학 진로선택', opts:[
+    ['미적분Ⅱ','수','진'],['경제수학','수','진']]},
+  {id:'g31b', sem:'3-1', pick:4, label:'진로·융합선택', opts:[
+    ['문학과 영상','국','진'],['인공지능 수학','수','진'],['심화영어','영','진'],
+    ['국제 관계의 이해','사','진'],['인문학과 윤리','사','진'],['도시의 미래 탐구','사','진'],['기후변화와 지속가능한 세계','사','융'],
+    ['전자기와 양자','과','진'],['물질과 에너지','과','진'],['생물의 유전','과','진'],['행성우주과학','과','진']]},
+  {id:'g31c', sem:'3-1', pick:1, label:'교양·제2외국어·한문·정보', opts:[
+    ['인간과 심리','교','진'],['심화 일본어','제2','진'],['데이터 과학','정','진'],['생활과 한문','제2','진']]},
+  {id:'g32a', sem:'3-2', pick:4, label:'진로·융합선택', opts:[
+    ['주제 탐구 독서','국','진'],['수학과 문화','수','융'],['미디어 영어','영','융'],
+    ['여행지리','사','융'],['윤리문제 탐구','사','융'],['금융과 경제생활','사','융'],['역사로 탐구하는 현대 세계','사','융'],
+    ['과학의 역사와 문화','과','융'],['기후변화와 환경생태','과','융'],['융합과학 탐구','과','융']]},
+  {id:'g32b', sem:'3-2', pick:1, label:'제2외국어·한문·정보', opts:[
+    ['중국 언어와 역사의 이해1','제2','진'],['일본 문화','제2','융'],['소프트웨어와 생활','정','융'],['한문고전읽기','제2','진']]},
+];
+const CHOICE_CR = 3;
+
+const COHORTS = {
+  2025:{label:'2025학년도', fixed:{...COMMON_1('미술','미술창작',2, ['생태와 환경',2,'교','일'], ['세계시민',2,'교','융']),...COMMON_2, ...G3_OLD}},
+  2026:{label:'2026학년도', fixed:{...COMMON_1('미술 ↔ 음악','음악 ↔ 미술',2, ['생태와 환경',2,'교','일'], ['세계시민',2,'교','융']), ...COMMON_2, ...G3_OLD}},
+  2027:{label:'2027학년도', fixed:{...COMMON_1('미술 ↔ 음악','음악 ↔ 미술',3), ...COMMON_2, ...G3_NEW}},
+};
+
+/* ============================================================
+   졸업 요건
+   ============================================================ */
+const REQ = {
+  total: 174,          // 교과 총 이수 학점 이상
+  kemMax: 81,          // 국어+수학+영어 상한
+  sciMath: 79,         // 과학중점: 과학+수학+정보 (이상)
+  sciCore: ['물리학','화학','생명과학','지구과학'],
+  sciCareer: 6,        // 과학중점: 과학 교과(군) 진로선택 과목 수 이상
+};
+
+/* ============================================================
+   상태
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const SEM_LABEL = {'1-1':'1학기','1-2':'2학기','2-1':'1학기','2-2':'2학기','3-1':'1학기','3-2':'2학기'};
+let state = loadState();
+function loadState(){
+  const def = {year:2027, track:'general', grade:2, sel:{}};
+  try{ return Object.assign(def, JSON.parse(localStorage.getItem('jm-course-check')||'{}')); }catch(e){ return def; }
+}
+function save(){ try{ localStorage.setItem('jm-course-check', JSON.stringify(state)); }catch(e){} }
+function selFor(year){ return state.sel[year] || (state.sel[year] = {}); }   // {groupId:[names]}
+
+/* ============================================================
+   계산
+   ============================================================ */
+function compute(){
+  const co = COHORTS[state.year], sel = selFor(state.year);
+  const courses = [];   // {name,cr,g,t,choice}
+  Object.entries(co.fixed).forEach(([sem,list]) => list.forEach(([n,cr,g,t]) => courses.push({name:n,cr,g,t,sem})));
+  CHOICES.forEach(gr => (sel[gr.id]||[]).forEach(n => {
+    const o = gr.opts.find(x=>x[0]===n); if(o) courses.push({name:n,cr:CHOICE_CR,g:o[1],t:o[2],sem:gr.sem,choice:true});
+  }));
+  const byG = {}; Object.keys(GROUPS).forEach(k=>byG[k]=0);
+  courses.forEach(c => byG[c.g]+=c.cr);
+  const total = courses.reduce((a,c)=>a+c.cr,0);
+  const kem = byG['국']+byG['수']+byG['영'];
+  const sm  = byG['과']+byG['수']+byG['정'];
+  const names = new Set(courses.map(c=>c.name));
+  const core = REQ.sciCore.map(n=>({n, has:names.has(n)}));
+  const career = courses.filter(c=>c.g==='과' && c.t==='진');
+  const groupStatus = CHOICES.map(gr => ({gr, n:(sel[gr.id]||[]).length}));
+  const pending = groupStatus.filter(x=>x.n<x.gr.pick);
+  const allPicked = pending.length===0;
+  return {courses, byG, total, kem, sm, core, career, groupStatus, pending, allPicked};
+}
+
+/* ============================================================
+   렌더
+   ============================================================ */
+function render(){
+  // 입학년도
+  $('#segYear').innerHTML = Object.entries(COHORTS).sort((a,b)=>a[0]-b[0]).map(([y,c]) =>
+    `<button data-v="${y}" class="${+y===+state.year?'on':''}">${c.label}<span>${y}년 입학생</span></button>`).join('');
+  document.querySelectorAll('#segTrack button').forEach(b => b.classList.toggle('on', b.dataset.v===state.track));
+
+  // 범례
+  $('#legend').innerHTML = ['국','수','영','사','과','정','제2','교'].map(k =>
+    `<i style="background:var(--${GROUPS[k].v}-bg);color:var(--${GROUPS[k].v}-ink)">${GROUPS[k].name}</i>`).join('');
+
+  const R = compute();
+  const sel = selFor(state.year);
+
+  // 학년 탭
+  $('#tabs').innerHTML = [1,2,3].map(g => {
+    const grs = CHOICES.filter(c=>c.sem[0]==g);
+    const need = grs.reduce((a,c)=>a+c.pick,0), got = grs.reduce((a,c)=>a+Math.min((sel[c.id]||[]).length,c.pick),0);
+    const sub = need===0 ? '지정과목만 있어요' : (got===need ? `<span class="done">✓ 선택 완료</span>` : `선택 ${got} / ${need}과목`);
+    return `<button class="tab ${state.grade===g?'on':''}" data-g="${g}"><b>${g}학년</b><em>${sub}</em></button>`;
+  }).join('');
+
+  // 학기 카드
+  const co = COHORTS[state.year];
+  const g = state.grade;
+  const sems = [`${g}-1`,`${g}-2`];
+  $('#grades').innerHTML = `<div class="sems">${sems.map(sem => {
+    const fixed = co.fixed[sem], grs = CHOICES.filter(c=>c.sem===sem);
+    const semTotal = fixed.reduce((a,c)=>a+c[1],0) + grs.reduce((a,c)=>a+(sel[c.id]||[]).length*CHOICE_CR,0);
+    return `<div class="sem">
+      <div class="sem-h"><h3>${g}학년 ${SEM_LABEL[sem]}</h3><span>${semTotal}학점</span></div>
+      <div class="sub-h">🔒 학교 지정 과목</div>
+      <ul class="fixed">${fixed.map(([n,cr,gg,t]) => `<li><span class="dot" style="background:var(--${GROUPS[gg].v}-ink)"></span>
+        <span class="nm">${n}</span><span class="cr">${cr}학점</span></li>`).join('')}</ul>
+      ${grs.length ? `<div class="sub-h">✋ 직접 고르는 과목</div>` + grs.map(gr => groupHTML(gr, sel)).join('')
+                   : `<div class="empty-note">이 학기는 모두 학교 지정 과목이라 고를 과목이 없어요.</div>`}
+    </div>`;}).join('')}</div>`;
+
+  renderSummary(R);
+  save();
+}
+
+function groupHTML(gr, sel){
+  const picked = sel[gr.id]||[];
+  const n = picked.length, full = n===gr.pick, over = n>gr.pick;
+  const sci = state.track==='science';
+  return `<div class="group ${full?'full':''} ${over?'over':''}">
+    <div class="g-h"><b>${gr.label} · ${CHOICE_CR}학점씩</b><span class="count">${n} / ${gr.pick} 선택</span></div>
+    <div class="chips">${gr.opts.map(([nm,gg,t]) => {
+      const on = picked.includes(nm), v = GROUPS[gg].v;
+      const must = sci && REQ.sciCore.includes(nm);
+      const star = sci && gg==='과' && t==='진';
+      return `<button class="chip ${on?'on':''} ${!on && n>=gr.pick?'dim':''}" data-gr="${gr.id}" data-n="${nm}"
+        style="--cbg:var(--${v}-bg);--cink:var(--${v}-ink)" title="${GROUPS[gg].name} 교과(군) · ${TYPE[t]}선택">
+        <span class="box">${on?'✓':''}</span>
+        <span class="dot" style="background:var(--${v}-ink)"></span>${nm}
+        <span class="ty">${TYPE[t]}</span>${must?'<span class="must">필수</span>':''}${star?'<span class="star">★</span>':''}</button>`;
+    }).join('')}</div></div>`;
+}
+
+function ruleHTML({st, title, val, pct, mark, desc, extra}){
+  const ic = st==='ok'?'✓':st==='bad'?'!':'…';
+  return `<div class="rule ${st}">
+    <div class="rule-top"><span class="badge">${ic}</span><span class="rule-t">${title}</span><span class="rule-v">${val}</span></div>
+    ${pct!=null?`<div class="bar"><i style="width:${Math.min(100,pct)}%"></i>${mark!=null?`<span class="mark" style="left:${mark}%"></span>`:''}</div>`:''}
+    ${extra||''}${desc?`<div class="rule-d">${desc}</div>`:''}</div>`;
+}
+
+function renderSummary(R){
+  const rules = [];
+  const left = REQ.total - R.total;
+  // 1. 총 이수 학점
+  rules.push({key:'total', st: R.total>=REQ.total?'ok':(R.allPicked?'bad':'wait'),
+    title:'교과 총 이수 학점', val:`${R.total} / ${REQ.total}`, pct:R.total/REQ.total*100,
+    desc: R.total>=REQ.total ? `졸업 기준 ${REQ.total}학점 이상을 채웠어요.` : `아직 ${left}학점(${Math.ceil(left/CHOICE_CR)}과목)이 더 필요해요.`});
+  // 2. 국영수
+  const kemPct = R.kem/ (REQ.kemMax*1.1) *100;
+  rules.push({key:'kem', st: R.kem<=REQ.kemMax?'ok':'bad',
+    title:'국어 + 수학 + 영어', val:`${R.kem} / ${REQ.kemMax} 이하`, pct:kemPct, mark: REQ.kemMax/(REQ.kemMax*1.1)*100,
+    desc: R.kem<=REQ.kemMax ? `국 ${R.byG['국']} · 수 ${R.byG['수']} · 영 ${R.byG['영']}학점 — 앞으로 ${REQ.kemMax-R.kem}학점(${Math.floor((REQ.kemMax-R.kem)/CHOICE_CR)}과목)까지 더 들을 수 있어요.`
+                             : `${R.kem-REQ.kemMax}학점 초과했어요. 국어·수학·영어 선택과목을 ${Math.ceil((R.kem-REQ.kemMax)/CHOICE_CR)}과목 줄여 주세요.`});
+  // 3. 선택 그룹 완료
+  const overG = R.groupStatus.filter(x=>x.n>x.gr.pick);
+  rules.push({key:'groups', st: overG.length?'bad':(R.allPicked?'ok':'wait'),
+    title:'학기별 선택 과목 수', val: R.allPicked&&!overG.length ? '모두 완료' : `${R.pending.length}곳 남음`,
+    desc: R.allPicked ? '모든 선택 묶음에서 정해진 수만큼 골랐어요.' :
+      R.pending.map(x=>`${x.gr.sem.replace('-','학년 ')}학기 ${x.gr.label} ${x.gr.pick-x.n}과목`).slice(0,4).join(', ') + (R.pending.length>4?' 외':'') + ' 더 골라주세요.'});
+
+  let sciRules = [];
+  if(state.track==='science'){
+    sciRules.push({key:'sm', st: R.sm>=REQ.sciMath?'ok':(R.allPicked?'bad':'wait'),
+      title:'과학 + 수학 + 정보', val:`${R.sm} / ${REQ.sciMath}`, pct:R.sm/REQ.sciMath*100,
+      desc:`과 ${R.byG['과']} · 수 ${R.byG['수']} · 정 ${R.byG['정']}학점` + (R.sm>=REQ.sciMath?' — 기준을 채웠어요.':` — ${REQ.sciMath-R.sm}학점(${Math.ceil((REQ.sciMath-R.sm)/CHOICE_CR)}과목) 더 필요해요.`)});
+    const coreHas = R.core.filter(c=>c.has).length;
+    sciRules.push({key:'core', st: coreHas===4?'ok':(R.allPicked?'bad':'wait'),
+      title:'물리학·화학·생명과학·지구과학', val:`${coreHas} / 4`,
+      extra:`<div class="pills">${R.core.map(c=>`<span class="${c.has?'y':''}">${c.has?'✓ ':''}${c.n}</span>`).join('')}</div>`,
+      desc: coreHas===4?'네 과목을 모두 담았어요.':'2학년 1학기에 네 과목 모두 필수로 들어야 해요.'});
+    const cn = R.career.length;
+    sciRules.push({key:'career', st: cn>=REQ.sciCareer?'ok':(R.allPicked?'bad':'wait'),
+      title:'과학 진로선택 과목', val:`${cn} / ${REQ.sciCareer}과목`, pct:cn/REQ.sciCareer*100,
+      desc: cn>=REQ.sciCareer?`${R.career.map(c=>c.name).join(', ')}`:`★ 표시 과목 중 ${REQ.sciCareer-cn}과목 더 필요해요. (2학년 2학기·3학년 1학기)`});
+  }
+  const all = rules.concat(sciRules);
+  const bad = all.filter(r=>r.st==='bad').length, wait = all.filter(r=>r.st==='wait').length;
+  const vst = bad?'bad':wait?'wait':'ok';
+  const vText = {
+    ok:['🎉','졸업 요건을 모두 충족했어요', state.track==='science'?'과학중점과정 요건까지 모두 통과했어요.':'지금 선택 그대로 졸업 요건을 만족해요.'],
+    wait:['📝','아직 고르는 중이에요', `확인할 항목 ${wait}개가 남아 있어요. 왼쪽에서 과목을 더 담아 주세요.`],
+    bad:['⚠️',`맞지 않는 항목이 ${bad}개 있어요`, '빨간색 항목의 안내를 보고 선택을 바꿔 주세요.'],
+  }[vst];
+
+  const order = ['국','수','영','사','과','정','제2','교','체','예'];
+  $('#summary').innerHTML = `
+    <div class="verdict ${vst}"><div class="ic">${vText[0]}</div><h2>${vText[1]}</h2><p>${vText[2]}</p></div>
+    <div class="card"><h4>기본 졸업 요건 <small>${COHORTS[state.year].label} 입학생</small></h4>${rules.map(ruleHTML).join('')}</div>
+    ${state.track==='science'?`<div class="card"><h4>과학중점과정 요건 <small>★ 과학 진로선택</small></h4>${sciRules.map(ruleHTML).join('')}</div>`:''}
+    <div class="card"><h4>교과(군)별 학점 <small>총 ${R.total}학점</small></h4>
+      <div class="stack">${order.map(k=>R.byG[k]?`<i title="${GROUPS[k].name} ${R.byG[k]}" style="width:${R.byG[k]/Math.max(R.total,1)*100}%;background:var(--${GROUPS[k].v}-bg)"></i>`:'').join('')}</div>
+      <div class="glist">${order.map(k=>`<div><span class="dot" style="background:var(--${GROUPS[k].v}-ink)"></span>${GROUPS[k].name}<b>${R.byG[k]}</b></div>`).join('')}</div>
+    </div>
+    <div class="card help"><b>사용 방법</b><br>① 입학년도와 과정을 고르고 ② 학년 탭을 눌러 ③ 과목을 클릭해 담거나 빼세요.
+      선택한 내용은 이 기기에 자동 저장돼요. ‘결과 인쇄’로 상담 자료를 남길 수 있어요.</div>`;
+
+  $('#mbar').innerHTML = `<div><b>${R.total} / ${REQ.total}</b>총 학점</div><div><b>${R.kem} / ${REQ.kemMax}</b>국·수·영</div>
+    <button onclick="document.getElementById('summary').scrollIntoView({behavior:'smooth'})">${vst==='ok'?'🎉 결과 보기':'결과 보기'}</button>`;
+}
+
+/* ============================================================
+   이벤트
+   ============================================================ */
+let toastT;
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2200); }
+
+document.addEventListener('click', e => {
+  const y = e.target.closest('#segYear button'); if(y){ state.year=+y.dataset.v; render(); return; }
+  const tr = e.target.closest('#segTrack button'); if(tr){ state.track=tr.dataset.v; render(); return; }
+  const tb = e.target.closest('.tab'); if(tb){ state.grade=+tb.dataset.g; render(); return; }
+  const ch = e.target.closest('.chip');
+  if(ch){
+    const gr = CHOICES.find(c=>c.id===ch.dataset.gr), sel = selFor(state.year);
+    const arr = sel[gr.id] || (sel[gr.id]=[]); const n = ch.dataset.n; const i = arr.indexOf(n);
+    if(i>=0) arr.splice(i,1);
+    else if(arr.length>=gr.pick){ toast(`이 묶음은 ${gr.pick}과목만 고를 수 있어요. 다른 과목을 먼저 빼 주세요.`); return; }
+    else arr.push(n);
+    render(); return;
+  }
+});
+$('#btnReset').onclick = () => { if(confirm(`${COHORTS[state.year].label} 입학생 선택을 모두 지울까요?`)){ state.sel[state.year]={}; render(); toast('선택을 모두 지웠어요.'); } };
+$('#btnPrint').onclick = () => {
+  // 인쇄 시 모든 학년 표시
+  const g = state.grade; const box = $('#grades'); let html='';
+  [1,2,3].forEach(x=>{ state.grade=x; render(); html += `<div class="gradeblock"><div class="sub-h" style="font-size:14px;color:var(--ink)">${x}학년</div>${box.innerHTML}</div>`; });
+  box.innerHTML = html; box.classList.add('grade-all');
+  setTimeout(()=>{ window.print(); state.grade=g; box.classList.remove('grade-all'); render(); }, 50);
+};
+
+render();
+</script>
+</body>
+</html>
