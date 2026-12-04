@@ -161,12 +161,72 @@
     h1{font-size:23px}
     .tab{padding:10px}
   }
+  /* 상단 메뉴 */
+  .topnav{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px;margin-bottom:20px;width:max-content;max-width:100%}
+  .topnav button{padding:10px 18px;border-radius:11px;font-weight:600;font-size:14.5px;color:var(--sub)}
+  .topnav button.on{background:var(--accent-soft);color:var(--accent-ink)}
+  .chip .nog{font-size:10.5px;font-weight:700;color:#5a7fb8;background:#e3edfb;padding:1px 5px;border-radius:5px}
+
+  /* 성적 처리 방식 화면 */
+  .gview{display:flex;flex-direction:column;gap:18px}
+  .gview h2{font-size:18px;margin:0 0 4px}
+  .gview .lead{margin:0 0 14px;color:var(--sub);font-size:13.5px}
+  .gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .gcard{border-radius:16px;padding:14px 16px;border:1px solid var(--line)}
+  .gcard .gc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .gcard b{font-size:14.5px}
+  .gcard .lv{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.75)}
+  .gcard p{margin:0 0 8px;font-size:12.5px;color:var(--sub)}
+  .gcard .cl{display:flex;flex-wrap:wrap;gap:4px}
+  .gcard .cl span{font-size:11.5px;background:rgba(255,255,255,.7);padding:2px 7px;border-radius:7px}
+  .tbl-wrap{overflow-x:auto}
+  table.gt{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;min-width:640px}
+  table.gt th{background:#f1eefb;color:var(--accent-ink);font-weight:700;padding:9px 8px;text-align:center;font-size:12.5px}
+  table.gt th:first-child{border-top-left-radius:10px} table.gt th:last-child{border-top-right-radius:10px}
+  table.gt td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+  table.gt td.l{text-align:left}
+  table.gt td.note{text-align:left;font-size:12px;color:var(--sub);min-width:240px}
+  table.gt th, table.gt td:not(.note):not(.l){white-space:nowrap}
+  table.gt td.l{min-width:150px}
+  table.gt .o{color:var(--ok);font-weight:700}
+  table.gt .x{color:var(--faint)}
+  table.gt .b{color:#5a7fb8;font-weight:700}
+  table.gt td.grp{background:#faf9fd;font-weight:700;font-size:12px;color:var(--sub);writing-mode:vertical-rl;letter-spacing:.2em;width:34px}
+  .calc{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;font-size:13.5px}
+  .calc input{width:90px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);font:inherit;font-weight:700;text-align:center}
+  .calc input:focus{outline:none;border-color:var(--accent)}
+  .gnote{font-size:12px;color:var(--sub);margin:10px 0 0}
+
+  /* A4 인쇄용 결과지 (화면에서는 숨김) */
+  #printSheet{display:none}
+  @page{size:A4 portrait;margin:11mm 12mm}
   @media print{
-    body{background:#fff} .tools,.mbar,.toast{display:none!important}
-    .main{grid-template-columns:1fr} aside{position:static}
-    .chip:not(.on){display:none}
-    .tabs{display:none} .grade-all .gradeblock{display:block!important;break-inside:avoid;margin-bottom:12px}
+    body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .wrap,.mbar,.toast{display:none!important}
+    #printSheet{display:block;font-size:9.4pt;line-height:1.4;color:#222}
   }
+  .ps-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #6f61c9;padding-bottom:5px;margin-bottom:7px}
+  .ps-head h1{font-size:15pt;margin:0}
+  .ps-head div{font-size:8.6pt;text-align:right}
+  .ps-id{display:flex;gap:18px;margin:0 0 7px;font-size:9pt}
+  .ps-id span{border-bottom:1px solid #999;min-width:110px;display:inline-block}
+  .ps-verdict{padding:6px 10px;border-radius:6px;font-weight:700;font-size:10pt;margin-bottom:8px}
+  .ps-verdict.ok{background:#e1f5ea;color:#2f7d56} .ps-verdict.bad{background:#fde6ea;color:#b54159} .ps-verdict.wait{background:#fdf3dc;color:#9a7322}
+  .ps h3{font-size:9.6pt;margin:9px 0 4px}
+  .ps table{width:100%;border-collapse:collapse;table-layout:fixed}
+  .ps th,.ps td{border:1px solid #cfcadb;padding:3px 5px;vertical-align:top}
+  .ps th{background:#f1eefb;font-weight:700;text-align:center}
+  .ps .sem li{list-style:none;display:flex;justify-content:space-between;gap:4px}
+  .ps .sem ul{margin:0;padding:0}
+  .ps .sem .f{color:#666}
+  .ps .sem .c{font-weight:700;color:#4a3db0}
+  .ps .sem li span:last-child{flex:none}
+  .ps tfoot td{text-align:center;font-weight:700;background:#faf9fd}
+  .ps .rq td{vertical-align:middle}
+  .ps .st{text-align:center;font-weight:700}
+  .ps .st.ok{color:#2f7d56} .ps .st.bad{color:#b54159} .ps .st.wait{color:#9a7322}
+  .ps .grp td,.ps .grp th{text-align:center}
+  .ps .foot{margin-top:8px;font-size:7.8pt;color:#666;display:flex;justify-content:space-between}
 </style>
 </head>
 <body>
@@ -183,6 +243,14 @@
     </div>
   </header>
 
+  <nav class="topnav" id="topnav">
+    <button data-view="check" class="on">✅ 선택과목 점검</button>
+    <button data-view="grade">📊 성적 처리 방식</button>
+  </nav>
+
+  <div id="viewGrade" class="gview" hidden></div>
+
+  <div id="viewCheck">
   <section class="setup">
     <div class="step">
       <div class="step-h"><span class="num">1</span>입학년도를 골라주세요</div>
@@ -209,7 +277,10 @@
 
     <aside id="summary"></aside>
   </div>
+  </div>
 </div>
+
+<div id="printSheet" class="ps"></div>
 
 <div class="mbar" id="mbar"></div>
 <div class="toast" id="toast"></div>
@@ -338,7 +409,16 @@ function compute(){
 /* ============================================================
    렌더
    ============================================================ */
+let LAST = null;
 function render(){
+  // 메뉴(화면) 전환
+  const view = state.view==='grade' ? 'grade' : 'check';
+  document.querySelectorAll('#topnav button').forEach(b => b.classList.toggle('on', b.dataset.view===view));
+  $('#viewCheck').hidden = view!=='check';
+  $('#viewGrade').hidden = view!=='grade';
+  $('#btnPrint').style.display = view==='check' ? '' : 'none';
+  if(view==='grade') renderGradeView();
+
   // 입학년도
   $('#segYear').innerHTML = Object.entries(COHORTS).sort((a,b)=>a[0]-b[0]).map(([y,c]) =>
     `<button data-v="${y}" class="${+y===+state.year?'on':''}">${c.label}<span>${y}년 입학생</span></button>`).join('');
@@ -393,7 +473,7 @@ function groupHTML(gr, sel){
         style="--cbg:var(--${v}-bg);--cink:var(--${v}-ink)" title="${GROUPS[gg].name} 교과(군) · ${TYPE[t]}선택">
         <span class="box">${on?'✓':''}</span>
         <span class="dot" style="background:var(--${v}-ink)"></span>${nm}
-        <span class="ty">${TYPE[t]}</span>${must?'<span class="must">필수</span>':''}${star?'<span class="star">★</span>':''}</button>`;
+        <span class="ty">${TYPE[t]}</span>${evalOf(nm,gg,t).grade?'':'<span class="nog" title="석차등급이 산출되지 않는 과목">등급X</span>'}${must?'<span class="must">필수</span>':''}${star?'<span class="star">★</span>':''}</button>`;
     }).join('')}</div></div>`;
 }
 
@@ -441,6 +521,7 @@ function renderSummary(R){
       desc: cn>=REQ.sciCareer?`${R.career.map(c=>c.name).join(', ')}`:`★ 표시 과목 중 ${REQ.sciCareer-cn}과목 더 필요해요. (2학년 2학기·3학년 1학기)`});
   }
   const all = rules.concat(sciRules);
+  LAST = {R, all};
   const bad = all.filter(r=>r.st==='bad').length, wait = all.filter(r=>r.st==='wait').length;
   const vst = bad?'bad':wait?'wait':'ok';
   const vText = {
@@ -461,6 +542,7 @@ function renderSummary(R){
     <div class="card help"><b>사용 방법</b><br>① 입학년도와 과정을 고르고 ② 학년 탭을 눌러 ③ 과목을 클릭해 담거나 빼세요.
       선택한 내용은 이 기기에 자동 저장돼요. ‘결과 인쇄’로 상담 자료를 남길 수 있어요.</div>`;
 
+  LAST.vst = vst; LAST.vText = vText;
   $('#mbar').innerHTML = `<div><b>${R.total} / ${REQ.total}</b>총 학점</div><div><b>${R.kem} / ${REQ.kemMax}</b>국·수·영</div>
     <button onclick="document.getElementById('summary').scrollIntoView({behavior:'smooth'})">${vst==='ok'?'🎉 결과 보기':'결과 보기'}</button>`;
 }
@@ -474,6 +556,7 @@ function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('sh
 document.addEventListener('click', e => {
   const y = e.target.closest('#segYear button'); if(y){ state.year=+y.dataset.v; render(); return; }
   const tr = e.target.closest('#segTrack button'); if(tr){ state.track=tr.dataset.v; render(); return; }
+  const nv = e.target.closest('#topnav button'); if(nv){ state.view=nv.dataset.view; render(); window.scrollTo({top:0}); return; }
   const tb = e.target.closest('.tab'); if(tb){ state.grade=+tb.dataset.g; render(); return; }
   const ch = e.target.closest('.chip');
   if(ch){
@@ -486,13 +569,161 @@ document.addEventListener('click', e => {
   }
 });
 $('#btnReset').onclick = () => { if(confirm(`${COHORTS[state.year].label} 입학생 선택을 모두 지울까요?`)){ state.sel[state.year]={}; render(); toast('선택을 모두 지웠어요.'); } };
-$('#btnPrint').onclick = () => {
-  // 인쇄 시 모든 학년 표시
-  const g = state.grade; const box = $('#grades'); let html='';
-  [1,2,3].forEach(x=>{ state.grade=x; render(); html += `<div class="gradeblock"><div class="sub-h" style="font-size:14px;color:var(--ink)">${x}학년</div>${box.innerHTML}</div>`; });
-  box.innerHTML = html; box.classList.add('grade-all');
-  setTimeout(()=>{ window.print(); state.grade=g; box.classList.remove('grade-all'); render(); }, 50);
-};
+$('#btnPrint').onclick = () => { buildPrint(); window.print(); };
+window.addEventListener('beforeprint', buildPrint);   // Ctrl+P로 인쇄해도 결과지가 나오도록
+document.addEventListener('input', e => { if(e.target.id==='calcN'){ state.calcN = e.target.value; renderCalc(); save(); } });
+
+/* ============================================================
+   성적 처리 방식 (교과성적 처리 방식 예시 자료)
+   ============================================================ */
+// 우리 학교 과목이 어떤 방식으로 평가되는지
+function evalOf(name, g, t){
+  if(name.startsWith('과학탐구실험')) return {key:'lab', level:'3단계 (A·B·C)', grade:false};
+  if(g==='체' || g==='예')            return {key:'pe',  level:'3단계 (A·B·C)', grade:false};
+  if(g==='교')                        return {key:'p',   level:'P (이수 여부)',  grade:false};
+  if((g==='사'||g==='과') && t==='융') return {key:'fus', level:'5단계 (A~E)',   grade:false};
+  return {key:'main', level:'5단계 (A~E)', grade:true};
+}
+const EVAL_CAT = [
+  {key:'main', title:'성취도 + 석차등급', v:'m', desc:'원점수·과목평균·성취도(A~E)·분포비율·석차 5등급·수강자 수가 모두 기록돼요.'},
+  {key:'fus',  title:'성취도만 (등급 없음)', v:'c', desc:'사회·과학 융합선택 과목은 성취도(A~E)는 나오지만 석차등급은 산출되지 않아요.'},
+  {key:'pe',   title:'3단계 성취도', v:'p', desc:'체육·예술 과목은 A·B·C 3단계 성취도만 기록돼요. 등급 없음.'},
+  {key:'lab',  title:'3단계 성취도', v:'i', desc:'공통 과목 중 과학탐구실험은 A·B·C 3단계 성취도만 기록돼요.'},
+  {key:'p',    title:'P (이수 여부)', v:'g', desc:'교양 과목은 성취도 대신 ‘이수 여부’ 칸에 P로 기록돼요.'},
+];
+function renderGradeView(){
+  const co = COHORTS[state.year];
+  const all = [];
+  Object.values(co.fixed).forEach(l => l.forEach(([n,,g,t]) => all.push([n,g,t,false])));
+  CHOICES.forEach(gr => gr.opts.forEach(([n,g,t]) => all.push([n,g,t,true])));
+  const seen = new Set();
+  const byCat = {}; EVAL_CAT.forEach(c=>byCat[c.key]=[]);
+  all.forEach(([n,g,t,ch]) => { if(seen.has(n)) return; seen.add(n); byCat[evalOf(n,g,t).key].push(n); });
+
+  const O='<span class="o">○</span>', X='<span class="x">–</span>', B='<span class="b">•</span>';
+  const rows = [
+    // [구분, 원점수, 과목평균, 성취도, 분포비율, 석차등급, 수강자수, 비고, 보통교과여부]
+    ['공통 과목', O,O,'5단계',O,'5등급',O,'',1],
+    ['과학탐구실험', X,X,'3단계',X,X,X,'',1],
+    ['선택 과목', O,O,'5단계',O,'5등급',O,'특수목적고등학교의 선택 과목 포함',1],
+    ['사회(역사/도덕 포함)·과학 교과(군)<br>융합 선택', O,O,'5단계',O,B,O,'여행지리, 역사로 탐구하는 현대 세계, 사회문제 탐구, 금융과 경제생활, 윤리문제 탐구, 기후변화와 지속가능한 세계, 과학의 역사와 문화, 기후변화와 환경생태, 융합과학 탐구만 해당',1],
+    ['체육·예술 교과(군)', X,X,'3단계',X,X,X,'특수목적고등학교의 체육·예술 교과(군) 선택 과목 제외',1],
+    ['교양 교과(군)', X,X,'P',X,X,X,'‘P’는 성취도가 아닌 ‘이수여부’ 란에 입력',1],
+    ['전문 교과', O,O,'5단계',O,'5등급',O,'',0],
+    ['특수교육 전문 교과', O,O,'5단계',O,B,O,'일반 학교에서 특수교육 대상 학생을 위해 특수교육 전문 교과로 개설 시에도 적용',0],
+    ['보통 교과 및 전문 교과 중<br>수강자수 5명 이하인 과목', O,O,'5단계',O,B+' 또는 5등급',O,'체육·예술 교과(군)의 과목(특수목적고등학교의 체육·예술 교과(군) 선택 과목 제외), 공통 과목의 ‘과학탐구실험’, 교양 교과(군)의 과목 제외',0],
+    ['공동교육과정 및<br>온라인학교 개설 과목', O,O,'5단계',O,B,O,'체육·예술 교과(군)의 과목(특수목적고등학교의 체육·예술 교과(군) 선택 과목 제외), 공통 과목의 ‘과학탐구실험’, 교양 교과(군)의 과목 제외',0],
+    ['학교 밖 교육', B,B,B,B,B,B,'학교 밖 교육으로 이수한 경우 ‘•’ 표기',0],
+  ];
+  const tr = (r,i) => `<tr>${i===0?`<td class="grp" rowspan="6">보통 교과</td>`:''}<td class="l" ${r[8]?'':'colspan="2"'}>${r[0]}</td>${r.slice(1,7).map(c=>`<td>${c}</td>`).join('')}<td class="note">${r[7]}</td></tr>`;
+
+  $('#viewGrade').innerHTML = `
+    <div class="card">
+      <h2>우리 학교 과목은 이렇게 평가돼요</h2>
+      <p class="lead">${co.label} 입학생 편제표 기준으로 과목을 평가 방식별로 묶었어요. 선택 화면의 <span class="chip" style="padding:1px 6px;pointer-events:none"><span class="nog">등급X</span></span> 표시가 석차등급이 없는 과목이에요.</p>
+      <div class="gcards">${EVAL_CAT.filter(c=>byCat[c.key].length).map(c => `
+        <div class="gcard" style="background:var(--${c.v}-bg);${c.key==='main'?'grid-column:1/-1;order:9':''}">
+          <div class="gc-top"><b style="color:var(--${c.v}-ink)">${c.title}</b><span class="lv" style="color:var(--${c.v}-ink)">${c.key==='main'||c.key==='fus'?'A·B·C·D·E':c.key==='p'?'P':'A·B·C'}</span></div>
+          <p>${c.desc}</p>
+          <div class="cl">${byCat[c.key].map(n=>`<span>${n}</span>`).join('')}</div>
+        </div>`).join('')}</div>
+    </div>
+
+    <div class="card">
+      <h2>교과성적 처리 방식</h2>
+      <p class="lead">○ 산출·기록 &nbsp;·&nbsp; – 해당 없음 &nbsp;·&nbsp; <span class="b" style="color:#5a7fb8;font-weight:700">•</span> 표기(석차등급 미산출)</p>
+      <div class="tbl-wrap"><table class="gt">
+        <thead><tr><th colspan="2">구분</th><th>원점수</th><th>과목<br>평균</th><th>성취도</th><th>성취도별<br>분포 비율</th><th>석차<br>등급</th><th>수강자수</th><th>비고</th></tr></thead>
+        <tbody>${rows.map(tr).join('')}</tbody>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <h2>상대평가 5등급제 등급별 비율</h2>
+      <p class="lead">수강자 수를 입력하면 등급별 인원이 바로 계산돼요. (누적 인원은 반올림)</p>
+      <div class="calc">수강자 수 <input id="calcN" type="number" min="1" max="999" value="${state.calcN||178}"> 명</div>
+      <div class="tbl-wrap" id="calcTbl"></div>
+    </div>
+
+    <div class="card">
+      <h2>교과별 성취도 산출 방식</h2>
+      <div class="tbl-wrap"><table class="gt">
+        <thead><tr><th>교과(군)</th><th>과목</th><th>성취도</th></tr></thead>
+        <tbody>
+          <tr><td class="l">보통 교과의 교과(군)(국어, 수학, 영어, 사회(역사/도덕 포함), 과학, 기술·가정/정보, 제2외국어/한문) 및 특수 목적 고등학교 선택 과목</td><td class="l">전체 과목(과학탐구실험 제외)</td><td rowspan="2"><b>A, B, C, D, E</b></td></tr>
+          <tr><td class="l">전문 교과, 특수교육 전문 교과</td><td class="l">전체 과목</td></tr>
+          <tr><td class="l">보통 교과의 체육, 예술(군)</td><td class="l">전체 과목<br><small>※ 특수 목적 고등학교 선택 과목(체육, 예술 교과(군) 과목) 제외</small></td><td rowspan="2"><b>A, B, C</b></td></tr>
+          <tr><td class="l">보통 교과의 공통 과목 과학 교과(군)</td><td class="l">과학탐구실험</td></tr>
+          <tr><td class="l">보통 교과의 교양 교과(군)</td><td class="l">전체 과목</td><td><b>P</b></td></tr>
+        </tbody>
+      </table></div>
+    </div>`;
+  renderCalc();
+}
+function renderCalc(){
+  const n = Math.max(1, Math.min(999, parseInt(state.calcN||178,10) || 1));
+  const cum = [10,34,66,90,100];
+  const raw = cum.map(p => n*p/100), rnd = raw.map(Math.round);
+  const cnt = rnd.map((v,i) => v - (i? rnd[i-1] : 0));
+  const box = document.getElementById('calcTbl'); if(!box) return;
+  box.innerHTML = `<table class="gt">
+    <thead><tr><th>석차 등급</th>${[1,2,3,4,5].map(g=>`<th>${g}등급</th>`).join('')}</tr></thead>
+    <tbody>
+      <tr><td>석차 누적 비율</td><td>~10% 이하</td><td>10% 초과~34% 이하</td><td>34% 초과~66% 이하</td><td>66% 초과~90% 이하</td><td>90% 초과~100% 이하</td></tr>
+      <tr><td>누적 인원</td>${raw.map(v=>`<td>${v.toFixed(2)}</td>`).join('')}</tr>
+      <tr><td>반올림값</td>${rnd.map(v=>`<td>${v}</td>`).join('')}</tr>
+      <tr><td><b>등급 인원</b></td>${cnt.map(v=>`<td><b style="color:var(--accent-ink)">${v}명</b></td>`).join('')}</tr>
+    </tbody></table>
+    <p class="gnote">※ 동점자 처리 등 실제 등급 산출은 학교 학업성적관리규정을 따릅니다.</p>`;
+}
+
+/* ============================================================
+   A4 한 장 결과지
+   ============================================================ */
+const STD = {total:`${REQ.total}학점 이상`, kem:`${REQ.kemMax}학점 이하`, groups:'정해진 수만큼 선택',
+             sm:`${REQ.sciMath}학점 이상`, core:'4과목 모두 이수', career:`${REQ.sciCareer}과목 이상`};
+function buildPrint(){
+  const co = COHORTS[state.year], sel = selFor(state.year);
+  const {R, all, vst, vText} = LAST;
+  const sems = ['1-1','1-2','2-1','2-2','3-1','3-2'];
+  const cell = sem => {
+    const short = n => n.replace(/(음악|미술) 감상과 비평 ↔ (음악|미술) 감상과 비평/, '$1↔$2 감상과 비평').replace(' ↔ ', '↔');
+    const f = co.fixed[sem].map(([n,cr]) => `<li class="f"><span>${short(n)}</span><span>${cr}</span></li>`);
+    const c = CHOICES.filter(g=>g.sem===sem).flatMap(g => (sel[g.id]||[]).map(n => `<li class="c"><span>● ${n}</span><span>${CHOICE_CR}</span></li>`));
+    return `<ul>${f.join('')}${c.join('')}</ul>`;
+  };
+  const semTotal = sem => co.fixed[sem].reduce((a,c)=>a+c[1],0) + CHOICES.filter(g=>g.sem===sem).reduce((a,g)=>a+(sel[g.id]||[]).length*CHOICE_CR,0);
+  const stTxt = {ok:'✓ 충족', bad:'✗ 미충족', wait:'… 미완료'};
+  const order = ['국','수','영','사','과','정','제2','교','체','예'];
+  const d = new Date();
+  $('#printSheet').innerHTML = `
+    <div class="ps-head"><h1>정명고 선택과목 점검 결과</h1>
+      <div>${co.label} 입학생 · ${state.track==='science'?'과학중점과정':'일반과정'}<br>출력일 ${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}.</div></div>
+    <div class="ps-id">학번 <span></span> 이름 <span></span> 확인 교사 <span></span></div>
+    <div class="ps-verdict ${vst}">${vText[1]} — ${vText[2]}</div>
+
+    <h3>학기별 이수 과목 <small style="font-weight:400;color:#666">(● 표시: 학생 선택 과목, 숫자: 학점)</small></h3>
+    <table class="sem">
+      <thead><tr>${sems.map(s=>`<th>${s[0]}학년 ${s[2]}학기</th>`).join('')}</tr></thead>
+      <tbody><tr>${sems.map(s=>`<td>${cell(s)}</td>`).join('')}</tr></tbody>
+      <tfoot><tr>${sems.map(s=>`<td>${semTotal(s)}학점</td>`).join('')}</tr></tfoot>
+    </table>
+
+    <h3>졸업 요건 확인</h3>
+    <table class="rq">
+      <colgroup><col style="width:38%"><col style="width:22%"><col style="width:22%"><col style="width:18%"></colgroup>
+      <thead><tr><th>요건</th><th>기준</th><th>내 결과</th><th>판정</th></tr></thead>
+      <tbody>${all.map(r=>`<tr><td>${r.title}</td><td style="text-align:center">${STD[r.key]}</td><td style="text-align:center">${r.val}</td><td class="st ${r.st}">${stTxt[r.st]}</td></tr>`).join('')}</tbody>
+    </table>
+
+    <h3>교과(군)별 이수 학점 <small style="font-weight:400;color:#666">(총 ${R.total}학점)</small></h3>
+    <table class="grp">
+      <thead><tr>${order.map(k=>`<th>${GROUPS[k].name.replace('제2외국어/한문','제2외/한문')}</th>`).join('')}</tr></thead>
+      <tbody><tr>${order.map(k=>`<td>${R.byG[k]}</td>`).join('')}</tr></tbody>
+    </table>
+
+    <div class="foot"><span>※ 2027학년도 교육과정 편제표(안) 기준이며, 최종 이수 여부는 담임·교육과정부에서 확인합니다.</span><span>정명고 선택과목 점검</span></div>`;
+}
 
 render();
 </script>
